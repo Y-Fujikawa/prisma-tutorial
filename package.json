@@ -1,0 +1,25 @@
+{
+  "name": "prisma-tutorial",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "vite-node index.ts",
+    "format:fix": "prisma format",
+    "lint": "prisma validate",
+    "format:case": "cd prisma && prisma-case-format --map-table-case=snake,plural --map-field-case=snake"
+  },
+  "devDependencies": {
+    "@prisma/client": "^7.1.0",
+    "@types/node": "^24.10.1",
+    "prisma": "^7.1.0",
+    "prisma-case-format": "^2.2.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite-node": "^5.2.0"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.1.0",
+    "argon2": "^0.44.0"
+  }
+}
