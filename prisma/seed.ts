@@ -1,11 +1,6 @@
-import { PrismaClient, Role } from '../generated/prisma/client'
-import { PrismaPg } from "@prisma/adapter-pg";
+import { Role } from '../generated/prisma/client'
 import * as argon2 from "argon2";
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
-const prisma = new PrismaClient({ adapter });
+import prisma from './client';
 
 async function main() {
   // Clear existing data
@@ -133,14 +128,20 @@ async function main() {
   })
 
   console.log('Seed data inserted successfully.')
+  
+  return prisma; // テストで disconnect を確認するために返す
 }
 
-main()
-  .then(async () => {
-    await prisma.$disconnect()
-  })
-  .catch(async (e) => {
-    console.error(e)
-    await prisma.$disconnect()
-    process.exit(1)
-  })
+if (require.main === module) {
+  main()
+    .then(async () => {
+      await prisma.$disconnect()
+    })
+    .catch(async (e) => {
+      console.error(e)
+      await prisma.$disconnect()
+      process.exit(1)
+    })
+}
+
+export { main }
